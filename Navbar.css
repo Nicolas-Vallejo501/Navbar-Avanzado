@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+
+.hind-siliguri-regular {
+  font-family: "Hind Siliguri", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* Estilos generales*/
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Navbar primario */
+
+.navbar {
+  background: #fff;
+  padding: 10px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  width: 90%;
+  max-width: 1200px;
+  border-radius: 8px 8px 0 0;
+  margin: 40px auto 0 auto;
+  position: relative;
+  z-index: 10;
+  gap: 20px;
+}
+
+.navbar-left, .navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 2;
+}
+
+/* Navbar secciones */
+
+.navbar-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.navbar-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column; 
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.navbar-right {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+/* Navbar Mensaje Tooltip */
+
+.Mensaje {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  background: rgb(0, 0, 0);
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, top 0.3s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.tooltip::before {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: rgb(22, 3, 0);
+}
+
+.Mensaje:hover .tooltip {
+  opacity: 1;
+  top: -45px;
+}
+
+/* Navbar Titulo */
+
+.Titulo {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: "Hind Siliguri", sans-serif;
+  color: #081f5c;
+  margin: 0;
+  padding: 8px 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none; /* Quita el subrayado */
+  cursor: pointer;       /* Muestra el puntero de enlace */
+}
+
+.Titulo:hover {
+  color: #3f6cff; /* Un color de hover agradable */
+}
+
+
+
+
+/* Menu Hamburguesa */
+
+.menu-hamburguesa {
+  cursor: pointer;
+  display: block;
+}
+
+.icono-hamburguesa {
+  height: 40px;
+}
+
+/* Sidebar */
+
+.sidebar {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #333;
+  overflow-x: hidden;
+  transition: 0.3s ease;
+  padding-top: 60px;
+  z-index: 100;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.sidebar a {
+  padding: 12px 24px;
+  text-decoration: none;
+  font-size: 18px;
+  color: white;
+  display: block;
+  transition: 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #575757;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: none;
+  z-index: 90;
+}
+
+.sidebar.open {
+  width: 250px;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* Botones inicio / registro */
+
+.Btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.15);
+  background-color: rgb(0, 0, 0);
+}
+
+.sign {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s ease, padding-left 0.3s ease;
+}
+
+.sign svg {
+  width: 17px;
+}
+
+.sign svg path {
+  fill: white;
+}
+
+.text {
+  position: absolute;
+  right: 0;
+  width: 0;
+  opacity: 0;
+  color: white;
+  font-size: 1em;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-right: 0;
+  transition: width 0.3s ease, opacity 0.3s ease, padding-right 0.3s ease;
+}
+
+/* Hover effect */
+
+.Btn:hover {
+  width: 135px;
+  border-radius: 40px;
+  background-color: #3f6cff;
+}
+
+.Btn:hover .sign {
+  width: 15px;
+  padding-left: 12px;
+}
+
+.Btn:hover .text {
+  width: 70%;
+  opacity: 1;
+  padding-right: 18px;
+}
+
+/* Click effect */
+
+.Btn:active {
+  transform: translate(2px, 2px);
+  transition-duration: 0.1s;
+}
+
+/* Bnt: Soporte-Envios-Carrito */
+
+.wrapper {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 45px 0 0 0; 
+  gap: 10px;
+}
+
+
+.wrapper .icon {
+  position: relative;
+  background: #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+.wrapper .icon:active {
+  transform: scale(0.95); 
+}
+
+
+.wrapper .icon:hover {
+  transform: scale(1.1);
+}
+
+.wrapper .tooltip {
+  position: absolute;
+  top: -35px;
+  font-size: 13px;
+  background: #333;
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, top 0.3s ease;
+}
+
+.wrapper .tooltip::before {
+  content: "";
+  position: absolute;
+  height: 6px;
+  width: 6px;
+  background: #333;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.wrapper .icon:hover .tooltip {
+  top: -45px;
+  opacity: 1;
+}
+
+.icon,
+.icon:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+/* Efecto hover */
+
+.wrapper .support:hover,
+.wrapper .support:hover .tooltip,
+.wrapper .support:hover .tooltip::before {
+  background: #9C27B0; 
+  color: #fff;
+}
+
+.wrapper .shipping:hover,
+.wrapper .shipping:hover .tooltip,
+.wrapper .shipping:hover .tooltip::before {
+  background: #2196F3;
+  color: #fff;
+}
+
+.wrapper .cart:hover,
+.wrapper .cart:hover .tooltip,
+.wrapper .cart:hover .tooltip::before {
+  background: #FF9800;
+  color: #fff;
+}
+
+/*Buscador*/
+
+.input[type = "text"] {
+  display: block;
+  color: rgb(34, 34, 34);
+  box-shadow: 0px 12px 24px -1px rgba(0, 0, 0,0.18);
+  border-color: rgba(7, 4, 14, 0);
+  border-radius: 50px;
+  block-size: 20px;
+  margin: 7px auto;
+  padding: 18px 25px;
+  outline: none;
+  text-align: center;
+  width: 200px;
+  transition: 0.5s;
+}
+
+.input[type = "text"]:hover {
+  width: 240px;
+}
+
+.input[type = "text"]:focus {
+  width: 280px;
+}
+
+/*Redes*/
+
+.social-box {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  margin: 10px;
+}
+
+.search-and-social {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 130%;
+
+  margin-top: 10px;
+}
+
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.social-icons .icon {
+  background: #fff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.social-icons .icon:hover {
+  transform: scale(1.1);
+}
+
+.social-icons .tooltip {
+  position: absolute;
+  top: -35px;
+  font-size: 13px;
+  background: #333;
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, top 0.3s ease;
+}
+
+.social-icons .icon:hover .tooltip {
+  top: -45px;
+  opacity: 1;
+}
+
+/* Colores de hover para cada red */
+
+.social-icons .instagram:hover,
+.social-icons .instagram:hover .tooltip,
+.social-icons .instagram:hover .tooltip::before {
+  background: #E1306C;
+  color: #fff;
+}
+
+.social-icons .twitter:hover,
+.social-icons .twitter:hover .tooltip,
+.social-icons .twitter:hover .tooltip::before {
+  background: #1DA1F2;
+  color: #fff;
+}
+
+.social-icons .tiktok:hover,
+.social-icons .tiktok:hover .tooltip,
+.social-icons .tiktok:hover .tooltip::before {
+  background: #350132;
+  color: #fff;
+}
+
+.social-icons .threads:hover,
+.social-icons .threads:hover .tooltip,
+.social-icons .threads:hover .tooltip::before {
+  background: #000;
+  color: #fff;
+}
+
+.social-icons .pinterest:hover,
+.social-icons .pinterest:hover .tooltip,
+.social-icons .pinterest:hover .tooltip::before {
+  background: #E60023;
+  color: #fff;
+}

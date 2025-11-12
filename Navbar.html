@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar: Avanzado</title>
+  <link rel="stylesheet" href="Navbar.css">
+
+  <!--Prueba Unitaria: Navbar Avanzado: SVG`s, Botones, Menu, Toopline & Buscador -->
+
+  <!-- Logos navbar -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <header>
+    <!-- Menú lateral hamburguesa -->
+    <div id="sidebar" class="sidebar">
+      <span class="close-btn" onclick="closeSidebar()">×</span>
+      <a href="#">Texto 1</a>
+      <a href="#">Texto 2</a>
+      <a href="#">Texto 3</a>
+      <a href="#">Texto 4</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <!-- Botón hamburguesa -->
+        <div class="menu-hamburguesa" onclick="openSidebar()">
+          <img src="Menu.png" alt="Menú" class="icono-hamburguesa" />
+        </div>
+
+        <!-- Íconos svg- botones -->
+        <ul class="wrapper">
+          <li>
+            <a href="#" class="icon support">
+              <span class="tooltip">Soporte</span>
+              <i class="fas fa-cog"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="icon shipping">
+              <span class="tooltip">Envíos</span>
+              <i class="fas fa-plane"></i>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="icon cart">
+              <span class="tooltip">Tu carrito</span>
+              <i class="fas fa-shopping-cart"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+       <!-- Título -->
+      <div class="navbar-center">
+        <div class="Mensaje">
+        <a href="#" class="Titulo">Titulo</a>
+
+          <span class="tooltip">Estilo para tu día a día</span>
+        </div>
+        <!-- Buscador -->
+        <div class="search-box">
+          <input type="text" name="text" placeholder="TXT Buscador" class="input">
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="social-box">
+          <ul class="wrapper social-icons">
+            <li>
+              <a href="https://www.instagram.com" target="_blank" class="icon instagram">
+                <span class="tooltip">Instagram</span>
+                <i class="fab fa-instagram"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://twitter.com" target="_blank" class="icon twitter">
+                <span class="tooltip">Twitter</span>
+                <i class="fab fa-twitter"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com" target="_blank" class="icon tiktok">
+                <span class="tooltip">TikTok</span>
+                <i class="fab fa-tiktok"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.threads.net" target="_blank" class="icon threads">
+                <span class="tooltip">Threads</span>
+                <i class="fas fa-at"></i>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.pinterest.com" target="_blank" class="icon pinterest">
+                <span class="tooltip">Pinterest</span>
+                <i class="fab fa-pinterest"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Botones de registro/inicio -->
+      <div class="navbar-right">
+        <button class="Btn">
+          <div class="sign">
+            <svg viewBox="0 0 512 512">
+              <path d="M377.9 105.9L500.7 228.7c7.2 7.2 
+                       11.3 17.1 11.3 27.3s-4.1 20.1-11.3 
+                       27.3L377.9 406.1c-6.4 6.4-15 
+                       9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9
+                       l0-62.1-128 0c-17.7 0-32-14.3-32-32
+                       l0-64c0-17.7 14.3-32 32-32l128 0 
+                       0-62.1c0-18.7 15.2-33.9 33.9-33.9
+                       c9 0 17.6 3.6 24 9.9zM160 96L96 96
+                       c-17.7 0-32 14.3-32 32l0 256c0 
+                       17.7 14.3 32 32 32l64 0c17.7 
+                       0 32 14.3 32 32s-14.3 32-32 
+                       32l-64 0c-53 0-96-43-96-96L0 
+                       128C0 75 43 32 96 32l64 0c17.7 
+                       0 32 14.3 32 32s-14.3 32-32 32z">
+              </path>
+            </svg>
+          </div>
+          <div class="text">Registrar</div>
+        </button>
+
+        <button class="Btn">
+          <div class="sign">
+            <svg viewBox="0 0 512 512">
+              <path d="M377.9 105.9L500.7 228.7c7.2 7.2 
+                       11.3 17.1 11.3 27.3s-4.1 20.1-11.3 
+                       27.3L377.9 406.1c-6.4 6.4-15 
+                       9.9-24 9.9c-18.7 0-33.9-15.2-33.9-33.9
+                       l0-62.1-128 0c-17.7 0-32-14.3-32-32
+                       l0-64c0-17.7 14.3-32 32-32l128 0 
+                       0-62.1c0-18.7 15.2-33.9 33.9-33.9
+                       c9 0 17.6 3.6 24 9.9zM160 96L96 96
+                       c-17.7 0-32 14.3-32 32l0 256c0 
+                       17.7 14.3 32 32 32l64 0c17.7 
+                       0 32 14.3 32 32s-14.3 32-32 
+                       32l-64 0c-53 0-96-43-96-96L0 
+                       128C0 75 43 32 96 32l64 0c17.7 
+                       0 32 14.3 32 32s-14.3 32-32 32z">
+              </path>
+            </svg>
+          </div>
+          <div class="text">Inicio</div>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <script src="Navbar.js"></script>
+</body>
+
+</html>
